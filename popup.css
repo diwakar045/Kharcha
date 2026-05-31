@@ -1,0 +1,82 @@
+/* popup.css — Kharcha minimal popup */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Inter', -apple-system, sans-serif;
+  background: #FAFAF8;
+  width: 260px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.popup-root {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 24px 20px;
+}
+
+.popup-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.popup-mark {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #FC8019, #FF5A5F);
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  font-weight: 800;
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(252, 128, 25, 0.35);
+  flex-shrink: 0;
+}
+
+.popup-brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.popup-name {
+  font-size: 18px;
+  font-weight: 800;
+  color: #1C1917;
+  letter-spacing: -0.4px;
+}
+
+.popup-tagline {
+  font-size: 11px;
+  color: #A8A29E;
+  font-weight: 500;
+}
+
+.popup-open-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  padding: 11px 0;
+  background: #0B101E;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  font-family: 'Inter', sans-serif;
+  cursor: pointer;
+  box-shadow: none;
+  transition: all 0.15s ease;
+}
+
+.popup-open-btn:hover {
+  background: #1F222D;
+  transform: translateY(-1px);
+}
+
+.popup-open-btn:active { transform: scale(0.98); }

@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kharcha - Food Spend Analytics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <div class="glass-bg"></div>
+  <div class="glow-container">
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+  </div>
+
+  <div class="app-layout">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-logo">K</div>
+        <div class="brand-info">
+          <span class="brand-name">Kharcha</span>
+          <span class="brand-badge">MVP v1.0</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="#overview" class="nav-item active" id="navOverview">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+          Overview
+        </a>
+        <a href="#orders" class="nav-item" id="navOrders">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+          Orders List
+        </a>
+        <a href="#settings" class="nav-item" id="navSettings">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+          Budget Settings
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sync-panel">
+          <div class="sync-info">
+            <span class="sync-title">Swiggy Status</span>
+            <span class="sync-time" id="lastSyncedTime">Never synced</span>
+          </div>
+          <button class="btn btn-sync" id="syncBtn">
+            <svg class="sync-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
+            Sync Now
+          </button>
+        </div>
+
+        <div class="dev-actions">
+          <button class="btn btn-dev-mock" id="btnGenMock">Load Demo Data</button>
+          <button class="btn btn-dev-clear" id="btnClearData">Clear Database</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Panel -->
+    <main class="main-content">
+      <!-- Top Header -->
+      <header class="content-header">
+        <div class="header-title-wrapper">
+          <h2 class="content-title" id="pageTitle">Dashboard Overview</h2>
+          <p class="content-description" id="pageSubtitle">A visual breakdown of your food expenditures.</p>
+        </div>
+
+        <div class="header-actions">
+          <!-- Time Filter Segment -->
+          <div class="filter-tabs" id="timeFilters">
+            <button class="filter-tab" data-filter="week">Weekly</button>
+            <button class="filter-tab active" data-filter="month">Monthly</button>
+            <button class="filter-tab" data-filter="all">All-Time</button>
+          </div>
+
+          <button class="btn btn-connect" id="btnConnectSwiggy">
+            Connect Swiggy
+          </button>
+        </div>
+      </header>
+
+      <!-- Dashboard Sections -->
+      <div class="content-body">
+        
+        <!-- SECTION 1: OVERVIEW -->
+        <section class="dashboard-section" id="sectionOverview">
+          <!-- Key Metrics Grid -->
+          <div class="metrics-grid">
+            <div class="metric-card">
+              <div class="metric-icon-box orange">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+              </div>
+              <div class="metric-info">
+                <span class="metric-label">Total Spend</span>
+                <h3 class="metric-value" id="valTotalSpend">₹0</h3>
+              </div>
+            </div>
+
+            <div class="metric-card">
+              <div class="metric-icon-box pink">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line></svg>
+              </div>
+              <div class="metric-info">
+                <span class="metric-label">Orders Count</span>
+                <h3 class="metric-value" id="valOrderCount">0</h3>
+              </div>
+            </div>
+
+            <div class="metric-card">
+              <div class="metric-icon-box purple">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+              </div>
+              <div class="metric-info">
+                <span class="metric-label">Average Order</span>
+                <h3 class="metric-value" id="valAverageBill">₹0</h3>
+              </div>
+            </div>
+
+            <div class="metric-card">
+              <div class="metric-icon-box blue">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+              </div>
+              <div class="metric-info">
+                <span class="metric-label">Top Restaurant</span>
+                <h3 class="metric-value" id="valTopRestaurant">N/A</h3>
+              </div>
+            </div>
+          </div>
+
+          <!-- Budget Card -->
+          <div class="budget-panel card">
+            <div class="budget-header">
+              <div class="budget-title-group">
+                <h4 class="card-subtitle">Monthly Budget Status</h4>
+                <div class="budget-stats">
+                  <span class="budget-spent" id="budgetSpent">Spent: ₹0</span>
+                  <span class="budget-slash">/</span>
+                  <span class="budget-total" id="budgetLimitText">Limit: ₹5,000</span>
+                </div>
+              </div>
+              <span class="budget-remaining" id="budgetRemainingText">₹5,000 left</span>
+            </div>
+
+            <div class="budget-progress-container">
+              <div class="budget-progress-bar" id="budgetProgressBar" style="width: 0%"></div>
+            </div>
+
+            <p class="budget-status-message" id="budgetMsg">Set a monthly budget under Settings to start tracking your limits.</p>
+          </div>
+
+          <!-- Charts Row -->
+          <div class="charts-row">
+            <div class="chart-card card">
+              <h4 class="card-title">Expenditure Timeline</h4>
+              <div class="chart-container">
+                <canvas id="timelineChart"></canvas>
+              </div>
+            </div>
+
+            <div class="chart-card card">
+              <h4 class="card-title">Top Restaurant Share</h4>
+              <div class="chart-container">
+                <canvas id="restaurantChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Short Recent Orders -->
+          <div class="recent-orders-card card">
+            <div class="card-header-flex">
+              <h4 class="card-title">Recent Orders</h4>
+              <a href="#orders" class="card-action-link" id="linkViewAllOrders">View All Orders</a>
+            </div>
+            <div class="orders-table-wrapper">
+              <table class="orders-table">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Restaurant</th>
+                    <th>Platform</th>
+                    <th>Amount</th>
+                    <th>Order ID</th>
+                  </tr>
+                </thead>
+                <tbody id="recentOrdersTableBody">
+                  <tr>
+                    <td colspan="5" class="empty-state">No orders synced yet. Please connect Swiggy or load demo data.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 2: ALL ORDERS -->
+        <section class="dashboard-section hidden" id="sectionOrders">
+          <div class="table-controls card">
+            <div class="search-box">
+              <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              <input type="text" id="orderSearchInput" placeholder="Search orders by restaurant name...">
+            </div>
+            
+            <div class="orders-count-label" id="totalOrdersLabel">Showing 0 orders</div>
+          </div>
+
+          <div class="orders-list-card card">
+            <div class="orders-table-wrapper large">
+              <table class="orders-table">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Restaurant Name</th>
+                    <th>Platform</th>
+                    <th>Amount Paid</th>
+                    <th>Order ID</th>
+                  </tr>
+                </thead>
+                <tbody id="allOrdersTableBody">
+                  <tr>
+                    <td colspan="5" class="empty-state">No orders available.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 3: SETTINGS -->
+        <section class="dashboard-section hidden" id="sectionSettings">
+          <div class="settings-grid">
+            <div class="settings-card card">
+              <h4 class="card-title">Budget Configuration</h4>
+              <p class="settings-desc">Manage your monthly spending limits and notification preferences.</p>
+              
+              <form class="settings-form" id="budgetForm">
+                <div class="form-group">
+                  <label for="monthlyBudgetInput">Monthly Spending Limit (₹)</label>
+                  <input type="number" id="monthlyBudgetInput" value="5000" min="500" step="100" required>
+                </div>
+                
+                <div class="form-group">
+                  <label for="alertThresholdInput">Alert Notification Threshold (%)</label>
+                  <select id="alertThresholdInput">
+                    <option value="0.5">50% of monthly budget</option>
+                    <option value="0.7">70% of monthly budget</option>
+                    <option value="0.8" selected>80% of monthly budget</option>
+                    <option value="0.9">90% of monthly budget</option>
+                    <option value="1.0">100% of monthly budget</option>
+                  </select>
+                </div>
+                
+                <button type="submit" class="btn btn-primary" style="margin-top: 10px;">Save Configuration</button>
+              </form>
+            </div>
+
+            <div class="settings-card card">
+              <h4 class="card-title">Data Management</h4>
+              <p class="settings-desc">Import, export, or permanently wipe your local expense database.</p>
+              
+              <div class="data-actions-vertical">
+                <div class="data-row">
+                  <div class="data-info">
+                    <h5>Export Database</h5>
+                    <p>Backup all your synced orders as a JSON file.</p>
+                  </div>
+                  <button class="btn btn-secondary" id="btnExportData">Export JSON</button>
+                </div>
+
+                <div class="data-row">
+                  <div class="data-info">
+                    <h5>Import Database</h5>
+                    <p>Load orders from an existing backup file.</p>
+                  </div>
+                  <label class="btn btn-secondary btn-file-label">
+                    Import JSON
+                    <input type="file" id="importFileInput" accept=".json" style="display: none;">
+                  </label>
+                </div>
+
+                <div class="data-row danger-zone">
+                  <div class="data-info">
+                    <h5>Wipe All Data</h5>
+                    <p>Delete all orders, saved headers, and settings permanently.</p>
+                  </div>
+                  <button class="btn btn-danger" id="btnWipeData">Wipe Local Database</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Local Chart.js library -->
+  <script src="chart.js"></script>
+  <!-- Dashboard core script -->
+  <script src="dashboard.js"></script>
+</body>
+</html>
