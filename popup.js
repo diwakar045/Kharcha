@@ -2,11 +2,11 @@
 'use strict';
 
 // Running locally for testing
-const WEBSITE_URL = 'http://localhost:8000/website/index.html'; 
+const WEBSITE_URL = 'https://kharccha.netlify.app/';
 
 document.getElementById('btnOpenDashboard').addEventListener('click', () => {
   // Try to find if the website is already open
-  chrome.tabs.query({ url: 'http://localhost:8000/*' }, (existing) => {
+  chrome.tabs.query({ url: 'https://kharccha.netlify.app/*' }, (existing) => {
     if (existing && existing.length > 0) {
       chrome.tabs.update(existing[0].id, { active: true });
       chrome.windows.update(existing[0].windowId, { focused: true });
