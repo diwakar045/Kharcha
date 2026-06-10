@@ -147,6 +147,14 @@ function route(data) {
     return;
   }
 
+  const currentId = currentStateEl ? currentStateEl.id : '';
+  if (currentId === `state-${targetState}`) {
+    if (targetState === 'dashboard') {
+      renderDashboard();
+    }
+    return;
+  }
+
   showState(targetState);
 }
 
@@ -870,10 +878,16 @@ function filterOrders(orders, period) {
     });
   }
   const now = new Date();
-  const cutoff = new Date(now);
-  if (period === 'week') cutoff.setDate(now.getDate() - 7);
-  if (period === 'month') cutoff.setMonth(now.getMonth() - 1);
-  return orders.filter(o => new Date(o.date) >= cutoff);
+  if (period === 'week') {
+    const cutoff = new Date(now);
+    cutoff.setDate(now.getDate() - 7);
+    return orders.filter(o => new Date(o.date) >= cutoff);
+  }
+  if (period === 'month') {
+    const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1);
+    return orders.filter(o => new Date(o.date) >= startOfMonth);
+  }
+  return orders;
 }
 
 function getFilterLabel() {
@@ -891,11 +905,11 @@ function getFilterLabel() {
 function getPreviousPeriodOrders(orders, period) {
   if (period === 'all') return [];
   const now = new Date();
-  const cutoff = new Date(now);
-  const prevCutoff = new Date(now);
 
   if (period === 'week') {
+    const cutoff = new Date(now);
     cutoff.setDate(now.getDate() - 7);
+    const prevCutoff = new Date(now);
     prevCutoff.setDate(now.getDate() - 14);
     return orders.filter(o => {
       const d = new Date(o.date);
@@ -903,11 +917,11 @@ function getPreviousPeriodOrders(orders, period) {
     });
   }
   if (period === 'month') {
-    cutoff.setMonth(now.getMonth() - 1);
-    prevCutoff.setMonth(now.getMonth() - 2);
+    const startOfPrevMonth = new Date(now.getFullYear(), now.getMonth() - 1, 1);
+    const startOfCurrentMonth = new Date(now.getFullYear(), now.getMonth(), 1);
     return orders.filter(o => {
       const d = new Date(o.date);
-      return d >= prevCutoff && d < cutoff;
+      return d >= startOfPrevMonth && d < startOfCurrentMonth;
     });
   }
   if (period === 'custom') {
