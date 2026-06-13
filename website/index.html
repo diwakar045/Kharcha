@@ -19,29 +19,43 @@
        Shown on first visit before setup
   ============================================ -->
   <section class="state" id="state-welcome">
-    <div style="width: 100%; height: 100vh; position: relative; background: #080C17; overflow: hidden">
-      <img class="welcome-bg" src="assets/Welcome.png" />
-      <div class="welcome-content" style="flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 37px; display: inline-flex">
-        <div style="align-self: stretch; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 37px; display: flex">
-          <div style="align-self: stretch; color: white; font-size: 48px; font-family: Inter; font-weight: 500; line-height: 61.92px; word-wrap: break-word">Know where your food money goes</div>
-          <div style="justify-content: flex-start; align-items: center; gap: 8px; display: inline-flex">
-            <div style="color: rgba(255, 255, 255, 0.54); font-size: 16px; font-family: Inter; font-weight: 400; line-height: 24px; word-wrap: break-word">Kharcha tracks every </div>
-            <div style="padding-left: 10px; padding-right: 10px; padding-top: 4px; padding-bottom: 4px; background: rgba(254.75, 104.76, 11.51, 0.10); border-radius: 6px; outline: 1px rgba(255, 138.73, 66.45, 0.44) solid; outline-offset: -0.50px; justify-content: center; align-items: center; gap: 10px; display: flex">
-              <div style="color: #FF8E48; font-size: 16px; font-family: Inter; font-weight: 400; line-height: 24px; word-wrap: break-word">Swiggy</div>
-            </div>
-            <div style="color: rgba(255, 255, 255, 0.54); font-size: 16px; font-family: Inter; font-weight: 400; line-height: 24px; word-wrap: break-word">order. Want to know your</div>
-            <div id="welcomeAnimatedText" class="text-fade" style="color: #4F7BFF; font-size: 16px; font-family: Inter; font-weight: 400; line-height: 24px; word-wrap: break-word">total spend?</div>
+    <div class="welcome-page-inner">
+      <!-- Background watermark -->
+      <div class="welcome-bg-watermark">
+        <img src="assets/bg.png" alt="" />
+      </div>
+
+      <!-- Mobile Warning Message -->
+      <div class="welcome-mobile-warning">
+        This tool is best optimized for desktop
+      </div>
+
+      <!-- Hero content -->
+      <div class="welcome-hero">
+        <div class="welcome-hero-text">
+          <h1 class="welcome-headline">Know where your food money goes</h1>
+          <div class="welcome-subline">
+            <span class="welcome-subline-plain">Kharcha tracks every</span>
+            <div class="welcome-swiggy-pill"><span>Swiggy</span></div>
+            <span class="welcome-subline-plain">order. Want to know your</span>
+            <span class="welcome-total-spend text-fade" id="welcomeAnimatedText">total spend?</span>
           </div>
         </div>
-        <div id="btnWelcomeIn" style="width: 170px; padding-left: 20px; padding-right: 20px; padding-top: 7px; padding-bottom: 7px; background: #0050FF; border-radius: 4px; justify-content: center; align-items: center; gap: 7px; display: inline-flex; cursor: pointer; transition: opacity 0.2s;" onmouseover="this.style.opacity=0.9" onmouseout="this.style.opacity=1">
-          <div style="color: white; font-size: 16px; font-family: Inter; font-weight: 500; word-wrap: break-word">I’m in</div>
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink: 0;">
-            <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </div>
+
+        <a href="#" class="welcome-cta-btn" id="btnWelcomeIn">
+          <span class="welcome-cta-label">I'm in</span>
+          <div class="welcome-arrow-wrap">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M5 19L19 5" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M8.5 5H19V15.5" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </a>
       </div>
-      <div class="welcome-logo-wrap" style="justify-content: flex-start; align-items: center; gap: 10.97px; display: inline-flex">
-        <img src="assets/kharchalogo.svg" alt="Kharcha" style="height: 24px; width: auto;" />
+
+      <!-- Dashboard screenshot -->
+      <div class="welcome-dashboard-ss">
+        <img src="assets/Dashboardimg.png" alt="Dashboard Preview" />
       </div>
     </div>
   </section>
