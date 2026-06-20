@@ -97,9 +97,7 @@ async function processRawOrderData(rawData, url) {
   
   console.log(`[Kharcha] Saved ${merged.length} total orders. (${parsedOrders.length} new from this response)`);
   
-  // Check budget and fire notifications
-  const newCount = merged.length - existingOrders.length;
-  await checkBudgetAndNotify(merged, Math.max(0, newCount));
+  // Notifications removed
 }
 
 // Fetch Swiggy orders from API using captured headers
@@ -258,76 +256,9 @@ async function syncAllOrders() {
       'last_synced.swiggy': Date.now()
     });
     
-    // Check budget thresholds and fire notification
-    await checkBudgetAndNotify(merged, allFetchedOrders.length);
+    // Notifications removed
   } else {
-    // Fire a success notification even if 0 new orders were found (keeps user updated)
-    await checkBudgetAndNotify(existingOrders, 0);
-  }
-}
-
-// Calculate monthly spending and issue Chrome notifications
-async function checkBudgetAndNotify(orders, newOrdersCount) {
-  const { budget = { monthly: 5000, alert_threshold: 0.8 } } = await chrome.storage.local.get(['budget']);
-  
-  const now = new Date();
-  const currentYear = now.getFullYear();
-  const currentMonth = now.getMonth();
-  
-  const currentMonthSpend = orders
-    .filter(o => {
-      const d = new Date(o.timestamp);
-      return d.getFullYear() === currentYear && d.getMonth() === currentMonth;
-    })
-    .reduce((sum, o) => sum + o.amount, 0);
-    
-  console.log(`[Kharcha] Total spent this month: ₹${currentMonthSpend}`);
-  
-  // 1. Send sync status notification
-  if (newOrdersCount > 0) {
-    chrome.notifications.create('sync_success', {
-      type: 'basic',
-      iconUrl: 'icons/icon128.png',
-      title: 'Kharcha Synced',
-      message: `Successfully loaded ${newOrdersCount} new orders. Monthly spend is now ₹${currentMonthSpend}.`,
-      priority: 1
-    });
-  } else if (newOrdersCount === 0 && orders.length > 0) {
-    chrome.notifications.create('sync_neutral', {
-      type: 'basic',
-      iconUrl: 'icons/icon128.png',
-      title: 'Kharcha Synced',
-      message: `Your food dashboard is up to date! Spend this month: ₹${currentMonthSpend}.`,
-      priority: 0
-    });
-  }
-  
-  // 2. Budget threshold checks (max once per day)
-  const ratio = currentMonthSpend / budget.monthly;
-  const threshold = budget.alert_threshold || 0.8;
-  const todayStr = now.toISOString().split('T')[0];
-  const { notif_sent_date } = await chrome.storage.local.get(['notif_sent_date']);
-  
-  if (notif_sent_date !== todayStr && orders.length > 0) {
-    if (ratio >= 1.0) {
-      chrome.notifications.create('budget_exceeded', {
-        type: 'basic',
-        iconUrl: 'icons/icon128.png',
-        title: '🚨 Budget Exceeded!',
-        message: `You have spent ₹${currentMonthSpend} on food delivery this month. This exceeds your limit of ₹${budget.monthly}!`,
-        priority: 2
-      });
-      await chrome.storage.local.set({ notif_sent_date: todayStr });
-    } else if (ratio >= threshold) {
-      chrome.notifications.create('budget_warning', {
-        type: 'basic',
-        iconUrl: 'icons/icon128.png',
-        title: '⚠️ Budget Alert',
-        message: `You've used ${Math.round(ratio * 100)}% of your monthly limit. Spent: ₹${currentMonthSpend}. Remaining: ₹${budget.monthly - currentMonthSpend}.`,
-        priority: 2
-      });
-      await chrome.storage.local.set({ notif_sent_date: todayStr });
-    }
+    // Notifications removed
   }
 }
 

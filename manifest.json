@@ -4,9 +4,7 @@
   "version": "1.0",
   "description": "Track your Swiggy food delivery spending. No sign-up. No servers. Your data stays in your browser.",
   "permissions": [
-    "storage",
-    "notifications",
-    "tabs"
+    "storage"
   ],
   "host_permissions": [
     "*://*.swiggy.com/*"
@@ -18,7 +16,7 @@
     {
       "matches": ["*://*.swiggy.com/*"],
       "js": ["content.js"],
-      "run_at": "document_start",
+      "run_at": "document_idle",
       "all_frames": false
     },
     {
@@ -47,16 +45,9 @@
   "web_accessible_resources": [
     {
       "resources": [
-        "injected.js",
-        "website/index.html",
-        "website/index.css",
-        "website/index.js",
-        "chart.js",
-        "dashboard.html",
-        "onboarding.html",
-        "icons/*"
+        "injected.js"
       ],
-      "matches": ["*://*.swiggy.com/*", "<all_urls>"]
+      "matches": ["*://*.swiggy.com/*"]
     }
   ]
 }
