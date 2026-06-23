@@ -22,7 +22,7 @@
     <div class="welcome-page-inner">
       <!-- Background watermark -->
       <div class="welcome-bg-watermark">
-        <img src="assets/bg.png" alt="" />
+        <img src="assets/bg.webp" alt="" />
       </div>
 
       <!-- Mobile Warning Message -->
@@ -682,17 +682,7 @@
   </script>
   <script type="module" src="components/sidebar.js"></script>
   <div id="donutTooltip" class="donut-tooltip"></div>
-  <div id="globalErrorDisplay" style="position:fixed;bottom:10px;left:10px;z-index:9999;background:rgba(255,0,0,0.8);color:white;padding:10px;font-family:monospace;max-height:200px;overflow:auto;display:none;border-radius:4px;box-shadow:0 0 10px rgba(0,0,0,0.5);"></div>
-  <script>
-    window.onerror = function(msg, url, lineNo, columnNo, error) {
-      var display = document.getElementById('globalErrorDisplay');
-      if (display) {
-        display.style.display = 'block';
-        display.innerHTML += '<b>Error:</b> ' + msg + '<br>';
-      }
-      return false;
-    };
-  </script>
+
   <script src="index.js"></script>
   <!-- Order Details Modal -->
   <div class="modal-overlay hidden" id="orderDetailsModal">
