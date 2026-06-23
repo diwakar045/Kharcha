@@ -1135,6 +1135,12 @@ function renderCalendar() {
 function renderDonut(orders) {
   const chartWrap = document.getElementById('donutChartWrap');
   const legendWrap = document.getElementById('donutLegendWrap');
+  
+  const topRestaurantsLabel = document.getElementById('topRestaurantsLabel');
+  if (topRestaurantsLabel) {
+    topRestaurantsLabel.textContent = getFilterLabel();
+  }
+  
   if (!chartWrap || !legendWrap) return;
 
   const byRest = {};
